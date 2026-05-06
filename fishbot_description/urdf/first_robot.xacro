@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="https://www.ros.org/wiki/xacro" name="first_robot">
+
+    <!-- 声明base模块 -->
+    <xacro:macro name="base_link" params="length radius">
+        <link name="base_link">
+            <visual>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+                <material name="white">
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+            </visual>
+        </link>
+    </xacro:macro>
+
+    <!-- 声明IMU模块 -->
+    <xacro:macro name="imu_link" params="imu_name xyz">
+        <!-- 注意：link 名称使用参数 -->
+        <link name="${imu_name}_link">
+            <visual>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <box size="0.02 0.02 0.02"/>
+                </geometry>
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.5"/>
+                </material>
+            </visual>
+        </link>
+
+        <joint name="${imu_name}_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="${imu_name}_link"/>   <!-- 现在名字一致了 -->
+            <origin xyz="${xyz}"/>
+        </joint>
+    </xacro:macro>
+
+    <!-- 实例化 -->
+    <xacro:base_link length="0.12" radius="0.1"/>
+    <xacro:imu_link imu_name="imu_up" xyz="0 0 0.02"/>
+    <xacro:imu_link imu_name="imu_down" xyz="0 0 -0.02"/>
+
+</robot>
